@@ -168,7 +168,6 @@
   var CONSENT_KEY = "godolkin-consent";
   var CONSENT_VERSION = 1;
   var pixelLoaded = false;
-  var leadSent = false;
 
   function gpc() {
     try { return navigator.globalPrivacyControl === true; } catch (e) { return false; }
@@ -188,7 +187,6 @@
     sessionConsent = value;
   }
   var sessionConsent = getConsent();
-  function hasConsent() { return sessionConsent === "granted"; }
 
   function loadPixel() {
     if (pixelLoaded) {
@@ -259,23 +257,9 @@
   tallyScript.onerror = loadEmbeds;
   document.body.appendChild(tallyScript);
 
-  // Tally form events -> Meta Pixel Lead (only with consent)
-  window.addEventListener("message", function (event) {
-    var host;
-    try { host = new URL(event.origin).hostname; } catch (e) { return; }
-    if (host !== "tally.so" && !/\.tally\.so$/.test(host)) return;
-    if (typeof event.data !== "string" || event.data.indexOf("Tally.") === -1) return;
-    var message;
-    try { message = JSON.parse(event.data); } catch (e) { return; }
-    if (!message || message.event !== "Tally.FormSubmitted" || leadSent) return;
-    leadSent = true;
-    if (!hasConsent() || !window.fbq) return;
-    var payload = message.payload || {};
-    var options = {};
-    var submissionId = payload.responseId || payload.id;
-    if (submissionId) options.eventID = "tally-" + submissionId;
-    window.fbq("track", "Lead", { content_name: "Valora - stima immobile", content_category: "valutazione" }, options);
-  });
+  // The Lead event is not fired here. The Tally form redirects to /stima/grazie/
+  // on completion, and that page records the Lead once per submission, so the
+  // same count works whether people fill the form here or on tally.so.
 })();
 </script>
 </body>
