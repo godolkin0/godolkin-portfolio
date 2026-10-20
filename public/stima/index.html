@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto vale la tua casa a Parma? · Valora</title>
+<meta name="description" content="Stima gratuita del valore della tua casa a Parma, calcolata sui valori OMI della tua zona e sulle caratteristiche reali dell'immobile. Senza impegno.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Work Sans Variable";
+    src: url("/fonts/work-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --bg: #f4efe6;
+    --surface: #fbf8f2;
+    --ink: #16190f;
+    --muted: #5b5f52;
+    --line: #e2dacb;
+    --accent: #2f6b4f;
+    --accent-ink: #ffffff;
+    --accent-soft: #e3ece4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Work Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { padding: 20px 0 8px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+  .brand span { font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+
+  .hero { padding: 28px 0 8px; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.08; letter-spacing: -0.025em; margin: 14px 0 12px; font-weight: 750; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 20px; max-width: 34em; }
+
+  ul.points { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+  ul.points li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+  ul.points svg { flex: 0 0 20px; margin-top: 2px; color: var(--accent); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 8px 12px; margin: 0 0 28px; min-height: 420px;
+  }
+  .card iframe { display: block; width: 100%; border: 0; min-height: 400px; }
+  .fallback { padding: 24px 8px; text-align: center; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 20px 0 120px; font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 8px; }
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  details { margin-top: 12px; }
+  details summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+  details p { margin: 10px 0 0; }
+
+  /* Cookie banner */
+  .cb {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(22, 25, 15, 0.08);
+    padding: 16px; display: none;
+  }
+  .cb.show { display: block; }
+  .cb-inner { max-width: 720px; margin: 0 auto; position: relative; }
+  .cb p { margin: 0 32px 12px 0; font-size: 14px; color: var(--ink); }
+  .cb-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cb button.choice {
+    flex: 1 1 140px; font: inherit; font-size: 15px; font-weight: 600; padding: 11px 16px; border-radius: 10px; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+  }
+  .cb-close {
+    position: absolute; top: -4px; right: -4px; width: 32px; height: 32px; border: 0; background: none;
+    font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="brand">
+        <img src="https://storage.tally.so/128c7fe0-8167-4c86-98f4-9ee249514fd6/valora-logo.png" alt="" width="36" height="36">
+        <span>Valora</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Stima gratuita · Parma</span>
+      <h1>Quanto vale davvero la tua casa a Parma?</h1>
+      <p class="lede">Inserisci indirizzo e caratteristiche dell'immobile: ricevi una stima indicativa calcolata sui valori OMI della tua zona e sulle caratteristiche reali della casa. Nessun impegno.</p>
+      <ul class="points">
+        <li>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Gratuita e senza impegno
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Basata sui valori OMI dell'Agenzia delle Entrate per la tua zona
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tiene conto di piano, stato, classe energetica e spazi esterni
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Modulo di richiesta stima">
+      <iframe id="valora-form" title="Valutazione Immobile" loading="eager" height="600"></iframe>
+      <noscript><p class="fallback">Per compilare il modulo apri <a href="https://tally.so/r/A7D6Dz">questo link</a>.</p></noscript>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Valora è un servizio di Godolkin · Titolare: Blenard Kola (Godolkin), Parma · <a href="/privacy.html">Informativa privacy</a></p>
+      <p>La stima è indicativa e non sostituisce una perizia. I dati inseriti nel modulo servono solo a inviarti la stima, come descritto nell'informativa presente nel modulo stesso.</p>
+      <p><button type="button" class="linkbtn" id="cb-manage">Preferenze cookie</button></p>
+      <details id="cookie-info">
+        <summary>Informativa cookie</summary>
+        <p><strong>Scelta sui cookie.</strong> Salviamo nella <em>local storage</em> del tuo browser solo la tua scelta, così il banner non ricompare a ogni visita. Vale per tutto godolkin.dev.</p>
+        <p><strong>Meta Pixel (solo con il tuo consenso).</strong> Se accetti, questa pagina carica il Meta Pixel di Meta Platforms Ireland Ltd., che imposta i cookie <code>_fbp</code> (fino a 90 giorni) e <code>_fbc</code> (quando arrivi da un'inserzione) e comunica a Meta la visita alla pagina e se hai inviato il modulo (solo l'evento, mai ciò che hai scritto), per misurare le nostre inserzioni. Meta può trattare questi dati anche fuori dall'UE. Se rifiuti, o non rispondi, il Pixel non viene caricato affatto. Se il tuo browser invia un segnale Global Privacy Control, viene trattato come un rifiuto.</p>
+        <p><strong>Modulo.</strong> Il modulo è fornito da Tally.</p>
+        <p>Puoi cambiare idea in qualsiasi momento con "Preferenze cookie" qui sopra: rifiutare dopo aver accettato ferma il Pixel e cancella quei cookie.</p>
+      </details>
+    </div>
+  </footer>
+
+  <div class="cb" id="cb" role="dialog" aria-live="polite" aria-label="Preferenze cookie">
+    <div class="cb-inner">
+      <button type="button" class="cb-close" id="cb-close" aria-label="Chiudi e rifiuta">&times;</button>
+      <p>Usiamo cookie tecnici e, solo con il tuo consenso, il Meta Pixel per misurare le nostre inserzioni. <a href="#cookie-info" id="cb-more">Maggiori informazioni</a></p>
+      <div class="cb-actions">
+        <button type="button" class="choice" id="cb-reject">Rifiuta</button>
+        <button type="button" class="choice" id="cb-accept">Accetta</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Same pixel, consent key and storage format as the main site
+  // (src/lib/metaPixel.js), so one choice applies across godolkin.dev.
+  // Nothing reaches Meta until the visitor presses "Accetta".
+  var PIXEL_ID = "2637952030000054";
+  var FORM_ID = "A7D6Dz";
+  var CONSENT_KEY = "godolkin-consent";
+  var CONSENT_VERSION = 1;
+  var pixelLoaded = false;
+  var leadSent = false;
+
+  function gpc() {
+    try { return navigator.globalPrivacyControl === true; } catch (e) { return false; }
+  }
+  function getConsent() {
+    if (gpc()) return "denied";
+    try {
+      var raw = JSON.parse(window.localStorage.getItem(CONSENT_KEY) || "null");
+      if (raw && raw.v === CONSENT_VERSION && (raw.value === "granted" || raw.value === "denied")) return raw.value;
+    } catch (e) { /* private mode or corrupted value: treat as unanswered */ }
+    return null;
+  }
+  function setConsent(value) {
+    try {
+      window.localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, value: value, at: new Date().toISOString() }));
+    } catch (e) { /* storage blocked: the choice still applies for this page view */ }
+    sessionConsent = value;
+  }
+  var sessionConsent = getConsent();
+  function hasConsent() { return sessionConsent === "granted"; }
+
+  function loadPixel() {
+    if (pixelLoaded) {
+      if (window.fbq) window.fbq("consent", "grant");
+      return;
+    }
+    pixelLoaded = true;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("consent", "grant");
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+
+  // Cookie banner
+  var banner = document.getElementById("cb");
+  function showBanner() { banner.classList.add("show"); }
+  function hideBanner() { banner.classList.remove("show"); }
+  function accept() { setConsent("granted"); hideBanner(); loadPixel(); }
+  function reject() {
+    setConsent("denied");
+    hideBanner();
+    if (pixelLoaded && window.fbq) {
+      window.fbq("consent", "revoke");
+      ["_fbp", "_fbc"].forEach(function (name) {
+        document.cookie = name + "=; Max-Age=0; path=/; domain=." + location.hostname.replace(/^www\./, "");
+        document.cookie = name + "=; Max-Age=0; path=/";
+      });
+    }
+  }
+  document.getElementById("cb-accept").addEventListener("click", accept);
+  document.getElementById("cb-reject").addEventListener("click", reject);
+  document.getElementById("cb-close").addEventListener("click", reject);
+  document.getElementById("cb-manage").addEventListener("click", showBanner);
+  document.getElementById("cb-more").addEventListener("click", function () {
+    document.getElementById("cookie-info").open = true;
+  });
+
+  if (sessionConsent === "granted") loadPixel();
+  else if (sessionConsent !== "denied" && !gpc()) showBanner();
+
+  // Tally embed: pass through UTM and prefill params the form already understands
+  var allowed = ["utm_source", "utm_campaign", "address", "lat", "lng"];
+  var pageParams = new URLSearchParams(window.location.search);
+  var src = new URLSearchParams({ alignLeft: "1", hideTitle: "1", transparentBackground: "1", dynamicHeight: "1" });
+  allowed.forEach(function (key) {
+    var value = pageParams.get(key);
+    if (value) src.set(key, value);
+  });
+  var iframe = document.getElementById("valora-form");
+  var embedUrl = "https://tally.so/embed/" + FORM_ID + "?" + src.toString();
+  iframe.setAttribute("data-tally-src", embedUrl);
+
+  function loadEmbeds() {
+    if (window.Tally && typeof window.Tally.loadEmbeds === "function") {
+      window.Tally.loadEmbeds();
+    } else {
+      iframe.src = embedUrl;
+    }
+  }
+  var tallyScript = document.createElement("script");
+  tallyScript.src = "https://tally.so/widgets/embed.js";
+  tallyScript.async = true;
+  tallyScript.onload = loadEmbeds;
+  tallyScript.onerror = loadEmbeds;
+  document.body.appendChild(tallyScript);
+
+  // Tally form events -> Meta Pixel Lead (only with consent)
+  window.addEventListener("message", function (event) {
+    var host;
+    try { host = new URL(event.origin).hostname; } catch (e) { return; }
+    if (host !== "tally.so" && !/\.tally\.so$/.test(host)) return;
+    if (typeof event.data !== "string" || event.data.indexOf("Tally.") === -1) return;
+    var message;
+    try { message = JSON.parse(event.data); } catch (e) { return; }
+    if (!message || message.event !== "Tally.FormSubmitted" || leadSent) return;
+    leadSent = true;
+    if (!hasConsent() || !window.fbq) return;
+    var payload = message.payload || {};
+    var options = {};
+    var submissionId = payload.responseId || payload.id;
+    if (submissionId) options.eventID = "tally-" + submissionId;
+    window.fbq("track", "Lead", { content_name: "Valora - stima immobile", content_category: "valutazione" }, options);
+  });
+})();
+</script>
+</body>
+</html>
