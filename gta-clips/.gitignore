@@ -1,0 +1,11 @@
+# runtime data: footage, renders, state. Raw recordings must never reach git.
+inbox/
+archive/
+out/
+state/
+permissions/*
+!permissions/README.md
+.env
+.venv/
+__pycache__/
+*.pyc

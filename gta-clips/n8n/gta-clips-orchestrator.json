@@ -1,0 +1,159 @@
+{
+  "name": "GTA Clips: scheduler, watchdog, pause switch",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000001",
+      "name": "Every 10 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://clipper:8787/api/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000002",
+      "name": "Start a clip run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Clipper token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "http://clipper:8787/api/status",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000003",
+      "name": "Read status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Clipper token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Watchdog. Alerts only when something CHANGES, so a broken worker is one\n// message, not one every 10 minutes. The worker sends its own alerts for holds,\n// failures and publishes; this covers what it cannot report: being down.\nconst s = $input.first().json;\nconst memory = $getWorkflowStaticData('global');\nconst alerts = [];\nconst key = (k) => { if (memory[k]) return false; memory[k] = Date.now(); return true; };\nconst clear = (k) => { delete memory[k]; };\n\nif (s.error || s.paused === undefined) {\n  if (key('down')) alerts.push('Clip worker is not answering. Raw recordings will pile up until it is back. Check the server (docker compose ps).');\n} else {\n  clear('down');\n  const stale = s.minutes_since_last_ok_run;\n  if (stale !== null && stale > 90) {\n    if (key('stale')) alerts.push(`No successful clip run for ${stale} minutes. Last errors: ${(s.last_run?.errors || []).join('; ').slice(0, 300) || 'none recorded'}`);\n  } else clear('stale');\n  const held = (s.held || []).length;\n  if (held > (memory.held || 0)) alerts.push(`${held} clip(s) waiting for your review on the control page.`);\n  memory.held = held;\n  const failed = (s.failures || []).filter(f => f.state === 'failed' || f.state === 'error').length;\n  if (failed > (memory.failed || 0)) alerts.push(`${failed} post(s) failed. Open the control page, Failures section.`);\n  memory.failed = failed;\n}\nreturn alerts.map(text => ({ json: { text } }));"
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000004",
+      "name": "Anything to tell me?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_YOUR_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000005",
+      "name": "Telegram me",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [960, 0],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_ME",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "clips-switch",
+        "authentication": "basicAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000006",
+      "name": "Phone switch (?action=pause or resume)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 260],
+      "webhookId": "7b0b1c52-3f7e-4a43-9d7a-5c1195017c01",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "REPLACE_ME",
+          "name": "Clips switch login"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://clipper:8787/api/{{ $json.query.action === 'resume' ? 'resume' : 'pause' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "1d6c1a0e-8b0a-4f0e-9a51-0c1f00000007",
+      "name": "Pause or resume posting",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 260],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Clipper token"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 10 minutes": {
+      "main": [[{ "node": "Start a clip run", "type": "main", "index": 0 }]]
+    },
+    "Start a clip run": {
+      "main": [[{ "node": "Read status", "type": "main", "index": 0 }]]
+    },
+    "Read status": {
+      "main": [[{ "node": "Anything to tell me?", "type": "main", "index": 0 }]]
+    },
+    "Anything to tell me?": {
+      "main": [[{ "node": "Telegram me", "type": "main", "index": 0 }]]
+    },
+    "Phone switch (?action=pause or resume)": {
+      "main": [[{ "node": "Pause or resume posting", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

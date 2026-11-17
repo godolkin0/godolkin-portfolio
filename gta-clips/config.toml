@@ -1,0 +1,155 @@
+# GTA VI clips engine: the one file every step reads.
+#
+# Rules for this file:
+# - Thresholds live here because they are what you will want to change, and
+#   changing one must never need a code edit.
+# - An empty string or false means "this feature is absent". Absent features
+#   degrade to nothing (logged), never to a crash.
+# - Secrets NEVER go here. They live in .env (copy .env.example).
+
+[page]
+name = "Vice Witness"
+language = "en"
+# Assumption: you are in Europe. Change to your own IANA zone, it drives post times.
+timezone = "Europe/Rome"
+# Launch date (PS5 / Xbox Series X|S). Before this date nothing is scheduled, and
+# any recording made before it is held: pre-release footage is the first thing
+# Rockstar's policy takes down.
+game_release = "2026-11-19"
+
+[intake]
+# The one watched folder. Files directly inside belong to `default_source`.
+# Files inside inbox/<source_id>/ belong to that source in sources.toml.
+# Files inside inbox/<source_id>/story/ are always held as possible spoilers.
+inbox = "inbox"
+default_source = "me"
+# A file must stop changing for this long before it is touched, so a copy that
+# is still in progress is never processed half-written.
+stable_seconds = 60
+extensions = [".mp4", ".mov", ".mkv", ".webm", ".m4v"]
+# Raw recordings move here after processing. They are never uploaded anywhere.
+archive = "archive"
+# Delete archived raw recordings after this many days. 0 keeps them forever.
+raw_retention_days = 14
+
+[highlights]
+min_seconds = 15
+max_seconds = 40
+# Context kept before the peak so the payoff lands, and after it for the reaction.
+setup_seconds = 9
+min_setup_seconds = 5
+payoff_seconds = 4
+max_clips_per_recording = 3
+# Peak strength (robust z-score blend) below which a moment is "weak" and skipped.
+# Raise it to post less and better; lower it to post more.
+min_peak_score = 1.5
+# Two clips from one recording must be at least this far apart.
+min_gap_seconds = 20
+# Weights of each signal in the blend. Speech only counts where there is speech,
+# so a silent recording is judged on motion, cuts and audio alone.
+[highlights.weights]
+motion = 0.30
+audio_onset = 0.25
+loudness = 0.15
+scene_cut = 0.10
+speech = 0.20
+
+[render]
+width = 1080
+height = 1920
+# auto: tracking 9:16 crop that follows the action, falling back to "fit"
+# (whole frame over a blurred background) when the action is too wide to crop.
+layout = "auto"
+fit_zoom = 1.2
+max_fps = 60
+crf = 20
+subtitles = true
+hook_overlay = true
+mask_profanity = true
+target_lufs = -14
+
+[speech]
+enabled = true
+# faster-whisper model, runs locally and free. small.en is more accurate, slower.
+model = "base.en"
+language = "en"
+
+[captions]
+# Used only when ANTHROPIC_API_KEY is set. Without it, rules write the caption
+# from what was actually said, which is always accurate but less fun.
+model = "claude-opus-5-5"
+effort = "low"
+hashtags = ["#gta6", "#gtavi", "#gaming"]
+# Buffer rejects more than 5 hashtags on TikTok.
+max_hashtags = 5
+
+[review]
+# Anything matching these goes to the hold queue instead of being posted.
+hold_unclear_rights = true
+hold_spoilers = true
+# Story-heavy words in the transcript that suggest a spoiler.
+spoiler_keywords = [
+  "ending", "final mission", "last mission", "credits", "dies", "died",
+  "killed off", "betrayed", "betrays", "twist", "plot twist", "true ending",
+]
+# Share of the clip that is letterboxed (cinematic bars). Isolated cutscenes are
+# on Rockstar's takedown list.
+max_cinematic_fraction = 0.5
+hold_music = true
+# Heuristic music likelihood 0..1 above which a clip is held. The real fix is to
+# record with the in-game radio volume at 0.
+music_threshold = 0.5
+hold_in_game_tv = true
+# Model-written captions below this confidence are held for you to check.
+min_caption_confidence = 0.6
+
+[publishing]
+# THE switch. false: every clip lands in Buffer as a DRAFT you preview and approve.
+# true: clips are scheduled and posted with nobody tapping anything.
+auto_publish = false
+# Which Buffer channel service to post to. Must be connected in Buffer.
+service = "tiktok"
+max_posts_per_day = 3
+# Buffer's free plan holds 10 posts per channel. Stay under it.
+max_pending_in_buffer = 8
+# buffer_queue: use the posting times you set in Buffer (easiest to change).
+# slots: use the times below, in page.timezone.
+schedule = "buffer_queue"
+slots = ["12:40", "18:10", "21:25"]
+min_lead_minutes = 45
+# Set true if Buffer cannot auto-post to your TikTok (it then sends you a phone
+# notification). Each clip also gets a ready-to-post kit in out/manual/.
+notification_publishing = false
+# Also post to YouTube Shorts / Instagram Reels if those channels are connected
+# in Buffer. Same clip, same caption, no extra work.
+extra_services = []
+
+[hosting]
+# "r2" (Cloudflare R2, free under 10 GB) or "" (absent: clips render locally but
+# nothing is uploaded or posted).
+backend = ""
+# Public base URL of the bucket, e.g. https://pub-xxxx.r2.dev or https://clips.example.com
+public_base_url = ""
+key_prefix = "clips"
+# Finished clips stay online at least until publish, then this many days more.
+keep_days_after_publish = 7
+
+[sync]
+# Buffer's free API budget is about 1,000 calls per channel per 30 days, so
+# status checks are rationed. One check covers every pending post at once.
+min_minutes_between_status_checks = 120
+# Re-check that a scheduled clip's URL still serves this long before it is due.
+verify_url_before_due_minutes = 180
+# Optional Buffer calls stop when less than this share of any window remains.
+api_budget_reserve = 0.15
+
+[notify]
+# Telegram uses TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID from .env.
+telegram = false
+# POSTs JSON to NOTIFY_WEBHOOK_URL (for example an n8n Webhook node).
+webhook = false
+
+[server]
+# Local review page and the API n8n calls. Loopback only unless CLIPPER_TOKEN is set.
+host = "127.0.0.1"
+port = 8787

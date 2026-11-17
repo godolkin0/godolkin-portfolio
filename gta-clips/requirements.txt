@@ -1,0 +1,9 @@
+# Python 3.11+ and ffmpeg/ffprobe on PATH are the only system requirements.
+numpy>=2.0
+# Local speech-to-text (free, runs on CPU). Optional: without it, clips are
+# picked from motion, cuts and audio alone and get no subtitles.
+faster-whisper>=1.2
+# Claude captions. Optional: only used when ANTHROPIC_API_KEY is set.
+anthropic>=2.10
+# Cloudflare R2 uploads (S3 API). Optional: only used when [hosting] backend = "r2".
+boto3>=1.40

@@ -1,0 +1,55 @@
+# Always-on setup for one small server. From the gta-clips folder:
+#
+#   docker compose -f deploy/docker-compose.yml up -d --build                     worker only
+#   docker compose -f deploy/docker-compose.yml --profile sync up -d               + cloud-folder intake
+#   docker compose -f deploy/docker-compose.yml --profile sync --profile n8n up -d + n8n on the same box
+#
+# Nothing here listens on the public internet: ports bind to 127.0.0.1. Reach the
+# review page with an SSH tunnel (ssh -L 8787:localhost:8787 you@server) or Tailscale.
+
+services:
+  clipper:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    env_file: ../.env
+    volumes:
+      - ..:/data
+    ports:
+      - "127.0.0.1:8787:8787"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/api/status', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  # Pulls new recordings from a PRIVATE cloud folder into inbox/, every 5 minutes.
+  # It MOVES them: once a file is on the server it leaves the cloud folder, so the
+  # folder works as a drop box and never fills up. Raw files stay private on both ends.
+  # One-time setup: run `rclone config` on your laptop, create a remote called
+  # "drive", then copy your rclone.conf to deploy/rclone/rclone.conf on the server.
+  rclone:
+    image: rclone/rclone:1.75.2
+    profiles: ["sync"]
+    restart: unless-stopped
+    volumes:
+      - ../inbox:/inbox
+      - ./rclone:/config/rclone
+    entrypoint: ["/bin/sh", "-c", "while true; do rclone move drive:GTA-Inbox /inbox --min-age 2m --transfers 2 --log-level NOTICE; sleep 300; done"]
+
+  # Only if you do not already run n8n somewhere that can reach this box.
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.48.4
+    profiles: ["n8n"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Rome
+      - TZ=Europe/Rome
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data: {}

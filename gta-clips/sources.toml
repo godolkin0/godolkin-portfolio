@@ -1,0 +1,39 @@
+# Rights registry. Every recording belongs to exactly one source, and a clip is
+# only ever posted if its source is cleared here.
+#
+# How a recording is attributed:
+#   inbox/clip.mp4              -> [page] default_source in config.toml ("me")
+#   inbox/<source_id>/clip.mp4  -> that source below
+#   inbox/<unknown>/clip.mp4    -> held: rights unclear
+#
+# kind = "own"      your own gameplay. Cleared.
+# kind = "creator"  someone else's footage. Cleared ONLY when every field below is
+#                   filled in and the permission file exists. Anything missing
+#                   or expired -> held for review, never posted.
+# kind = "test"     synthetic samples for testing. Never published.
+
+[sources.me]
+kind = "own"
+credit = ""
+
+[sources.sample]
+kind = "test"
+credit = ""
+
+# Template for a creator who gave you written permission. Copy, rename, fill in.
+#
+# [sources.examplecreator]
+# kind = "creator"
+# handle = "@examplecreator"
+# # Exactly the credit you agreed. Appended to every caption, and burned into
+# # the video top-left when credit_overlay = true.
+# credit = "Footage: @examplecreator"
+# credit_overlay = true
+# # A screenshot or PDF of their written OK, saved in permissions/.
+# permission_file = "permissions/examplecreator.png"
+# # Where they said you may post it.
+# platforms = ["tiktok"]
+# allows_editing = true
+# # Leave "" for no end date, else YYYY-MM-DD.
+# expires = ""
+# agreed_on = "2026-11-17"
