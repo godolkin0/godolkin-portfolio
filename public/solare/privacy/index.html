@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opened without the final slash, relative links would point one folder up. -->
+    <script>if (/\/[^/.]+$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Informativa privacy: stima fotovoltaico</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="../icona.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      article { max-width: 660px; margin: 0 auto; padding: 44px 20px 80px; }
+      article h2 { font-size: 1.3rem; margin: 34px 0 8px; }
+      article li { margin: 6px 0; }
+    </style>
+    <!-- Name, contact and retention come from config.js, so the notice and the
+         database job cannot quietly drift apart from the page that links here. -->
+    <script type="module">
+      import { CALLBACK_TEXT, CONFIG } from "../config.js";
+      for (const [k, v] of Object.entries(CONFIG.theme)) document.documentElement.style.setProperty(k, v);
+      const values = { ...CONFIG.legal, callback: CALLBACK_TEXT };
+      for (const node of document.querySelectorAll("[data-v]")) node.textContent = values[node.dataset.v];
+    </script>
+  </head>
+  <body>
+    <article>
+      <h1>Informativa privacy</h1>
+      <p>Riguarda i dati che lasci nel modulo di stima del fotovoltaico (art. 13 del Regolamento UE 2016/679).</p>
+
+      <h2>Chi li tratta</h2>
+      <p>Titolare: <b data-v="controller">Godolkin</b>. Per qualunque richiesta sui tuoi dati scrivi a <b data-v="contact">godolkin0@gmail.com</b>.</p>
+
+      <h2>Quali dati e perché</h2>
+      <ul>
+        <li><b>Nome, telefono, email se la lasci, nome dell'azienda se è un'azienda:</b> per richiamarti e parlare della stima che hai chiesto.</li>
+        <li><b>CAP, tipo di tetto, consumi e le altre risposte:</b> per calcolare la stima e preparare la telefonata.</li>
+        <li><b>Data, ora e testo della richiesta di richiamata:</b> per poter dimostrare che la telefonata l'hai chiesta tu.</li>
+        <li><b>Da quale annuncio o campagna arrivi,</b> se il link lo indica: per capire quali funzionano.</li>
+      </ul>
+      <p>La base giuridica è l'esecuzione di misure precontrattuali che hai chiesto tu (art. 6, par. 1, lett. b). La richiesta è: "<span data-v="callback">Chiedo di essere richiamato al numero indicato per parlare di questa stima.</span>"</p>
+      <p>Offerte e novità arrivano solo se hai spuntato la casella apposita: è un consenso separato (art. 6, par. 1, lett. a), facoltativo, che puoi ritirare quando vuoi senza perdere la stima.</p>
+      <p>Alla richiesta viene dato un ordine di priorità con regole fisse, per decidere chi richiamare prima. Non cambia il prezzo della stima e non esclude nessuno.</p>
+
+      <h2>Chi li riceve</h2>
+      <p>Solo i fornitori che fanno funzionare il servizio, come responsabili del trattamento: Vercel (sito), Supabase (archivio, server nell'Unione europea), Resend (email di avviso) e Telegram (avviso sul telefono, senza nome e senza numero). Alcuni hanno sede negli Stati Uniti e trattano i dati con le garanzie previste dal Regolamento. I dati non vengono venduti né ceduti.</p>
+
+      <h2>Per quanto tempo</h2>
+      <p>Al massimo <b data-v="retentionMonths">12</b> mesi dalla richiesta, poi vengono cancellati in automatico dall'archivio. Se diventi cliente valgono i tempi del contratto.</p>
+
+      <h2>I tuoi diritti</h2>
+      <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, limitarne l'uso oppure opporti. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+
+      <h2>Cookie</h2>
+      <p>Questa pagina non usa cookie, non carica nulla da altri siti e non ti traccia.</p>
+
+      <p><a href="../">Torna alla stima</a></p>
+    </article>
+  </body>
+</html>

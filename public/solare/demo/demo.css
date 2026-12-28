@@ -1,0 +1,36 @@
+body { height: 100dvh; overflow: hidden; background: #dbe4e7; }
+.split { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; max-width: none; height: 100dvh; margin: 0; padding: 16px 24px 20px; }
+.client, .office { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.split header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; margin-bottom: 8px; }
+.split h1 { font-size: 1.12rem; }
+#again, #privacy-close { min-height: 38px; border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#again:hover, #privacy-close:hover { color: var(--ink); }
+
+.phone { position: relative; flex: 1; min-height: 0; overflow: hidden; border: 9px solid #10212b; border-radius: 34px; background: var(--bg); }
+.screen { position: relative; flex: 1; min-height: 0; overflow: hidden; border: 1px solid #b7c5ca; border-radius: 10px; background: var(--bg); }
+.phone iframe, .screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--bg); }
+
+.alert { flex: none; min-height: 112px; margin-bottom: 14px; padding: 12px 18px; background: var(--ink); color: #fff; border-radius: 14px; font-size: 0.98rem; }
+.alert p { margin: 0; }
+#alert-title { font-size: 0.86rem; color: #b8c7ce; margin-bottom: 3px; }
+#alert-text p:first-child { font-weight: 600; }
+.alert.now { animation: ring 0.55s ease-out; }
+@keyframes ring { 0% { transform: translateY(-10px); } 55% { transform: translateY(3px); } }
+
+dialog { width: min(760px, 92vw); height: 84vh; padding: 0; border: 0; border-radius: 12px; }
+dialog::backdrop { background: rgb(16 33 43 / 0.5); }
+dialog iframe { width: 100%; height: calc(100% - 46px); border: 0; }
+#privacy-close { display: block; margin: 4px 12px 4px auto; }
+
+.sides { display: none; }
+@media (max-width: 899px) {
+  .sides { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); }
+  .sides button { min-height: 48px; border: 0; border-bottom: 3px solid transparent; background: none; color: #b8c7ce; font-weight: 600; }
+  .sides button[aria-pressed="true"] { color: #fff; border-color: var(--accent); }
+  .split { display: block; height: calc(100dvh - 48px); padding: 0; }
+  .split header { display: none; }
+  .client, .office { height: 100%; }
+  body[data-side="cliente"] .office, body[data-side="ufficio"] .client { display: none; }
+  .phone, .screen { border: 0; border-radius: 0; }
+  .alert { border-radius: 0; margin: 0; }
+}

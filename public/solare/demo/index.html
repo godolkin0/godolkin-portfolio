@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opened without the final slash, relative links would point one folder up. -->
+    <script>if (/\/[^/.]+$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dimostrazione: dal tetto alla telefonata</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="../icona.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body data-side="cliente">
+    <nav class="sides" aria-label="Cosa guardare">
+      <button type="button" data-to="cliente" aria-pressed="true">Il cliente</button>
+      <button type="button" data-to="ufficio" aria-pressed="false">L'ufficio</button>
+    </nav>
+    <main class="split">
+      <section class="client">
+        <header><h1>Il cliente, dal suo telefono</h1><button type="button" id="again">Ricomincia</button></header>
+        <div class="phone" id="phone"><iframe id="cliente" title="Il modulo che compila il cliente"></iframe></div>
+      </section>
+      <section class="office">
+        <header><h1>Chi chiama, in ufficio</h1></header>
+        <div class="alert" id="alert" role="status">
+          <p id="alert-title">Avviso sul telefono di chi chiama</p>
+          <div id="alert-text"><p>Compare qui appena il cliente conferma.</p></div>
+        </div>
+        <div class="screen" id="screen"><iframe id="ufficio" title="Il pannello con le richieste"></iframe></div>
+      </section>
+    </main>
+    <dialog id="privacy"><button type="button" id="privacy-close">Chiudi</button><iframe id="notice" title="Informativa privacy"></iframe></dialog>
+  </body>
+</html>

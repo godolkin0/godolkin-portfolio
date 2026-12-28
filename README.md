@@ -66,6 +66,8 @@ than to an error when its variable is missing.
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | `api/_telegram.js` | no phone alerts. Mail still delivers |
 | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | `api/event.js` | events are logged to the function log and dropped |
 | `CAL_WEBHOOK_SECRET` | `api/cal-webhook.js` | the webhook rejects every delivery, on purpose |
+| `SOLAR_PANEL_KEY` | `api/solar-leads.js` | the solar sales panel stays shut. At least 16 characters |
+| `SOLAR_TO` | `api/solar-lead.js` | solar requests go to `CONTACT_TO` instead |
 
 ## Analytics
 
@@ -114,6 +116,38 @@ browser's side of the origin boundary. The page records interest
 To wire it up: Cal.com → Settings → Developer → Webhooks → New, pointed at
 `https://godolkin.dev/api/cal-webhook`, subscribed to Booking Created, Cancelled
 and Rescheduled, with a secret matching `CAL_WEBHOOK_SECRET`.
+
+## Solar estimate
+
+`/solare` is a self-contained product: a form that prices a photovoltaic system
+and hands the installer someone who asked to be called. Vanilla JS, no build.
+
+| Path | What it is |
+|------|------------|
+| `/solare/` | the customer's form and result |
+| `/solare/pannello/` | the sales panel: who to call next and what to say. `?demo=1` shows it with made-up people |
+| `/solare/demo/` | both side by side, for presenting. Sends nothing |
+
+**To brand it**, edit `public/solare/config.js` and nothing else: name, colours,
+price tables, base, tax rates, privacy details. The prices in it now are public
+market ranges, marked as placeholders. This repository is public, so a real
+price list belongs in a private copy.
+
+**To switch the panel on**, run `supabase/solar-leads.sql` in the Supabase SQL
+editor and set `SOLAR_PANEL_KEY`. Until then requests still arrive by email and
+Telegram.
+
+**The estimate** (`engine.js`) works hour by hour: NASA POWER sunshine per
+province, roof direction and tilt, household load by habit, battery. The browser
+shows it and `api/solar-lead.js` works it out again, so a tampered request
+cannot invent a price. `scripts/verify-solar.mjs` holds it against published
+PVGIS yields (within 3%) and HTW Berlin self-sufficiency figures.
+
+**One offline file** for a meeting, optionally in someone's colours:
+
+```bash
+node scripts/build-solar-demo.mjs out.html brand.json brand.css
+```
 
 ## Conventions
 

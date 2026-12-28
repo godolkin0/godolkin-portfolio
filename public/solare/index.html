@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opened without the final slash, relative links would point one folder up. -->
+    <script>if (/\/[^/.]+$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Stima fotovoltaico: prezzo e risparmio in due minuti</title>
+    <meta name="description" content="Quanto costa un impianto fotovoltaico sul tuo tetto e in quanti anni si ripaga. Otto domande, la stima subito." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#cfe5ee" />
+    <link rel="icon" type="image/svg+xml" href="./icona.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <p class="ribbon" id="ribbon" hidden></p>
+
+    <div class="layout">
+      <aside class="stage" aria-hidden="true">
+        <svg id="scene" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice"></svg>
+        <dl class="sheet" id="sheet"></dl>
+      </aside>
+
+      <div class="side">
+        <header class="top">
+          <a class="brand" id="brand" href="./">
+            <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M3 20 14 6l11 14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="16" r="3.4" fill="var(--accent)"/></svg>
+            <span>Stima Solare</span>
+          </a>
+          <a class="call" id="call" hidden></a>
+        </header>
+
+        <main id="main">
+          <form id="form" novalidate autocomplete="on">
+            <div class="progress" id="progress" role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><i></i></div>
+            <p class="count" id="count">Domanda 1 di 8</p>
+
+            <section class="step" data-step="dove">
+              <h1 tabindex="-1">Quanto costa il fotovoltaico sul tuo tetto?</h1>
+              <p class="lead">Otto domande, due minuti. Alla fine ti chiediamo nome e telefono: la stima compare subito e un tecnico ti richiama per confermarla.</p>
+              <fieldset class="q" data-field="tipo">
+                <legend>Dove vanno i pannelli?</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="tipo" value="casa" /><b>Casa</b><small>Villetta, bifamiliare, condominio</small></label>
+                  <label class="tile"><input type="radio" name="tipo" value="azienda" /><b>Azienda</b><small>Capannone, negozio, ufficio</small></label>
+                </div>
+              </fieldset>
+              <div class="q" data-field="cap">
+                <label class="legend" for="cap">CAP dell'edificio</label>
+                <input class="field short" id="cap" name="cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="43121" aria-describedby="cap-note" />
+                <p class="hint" id="cap-note">Serve a sapere quanto sole arriva lì, mese per mese.</p>
+              </div>
+            </section>
+
+            <section class="step" data-step="tetto" hidden>
+              <h2 tabindex="-1">Com'è fatto il tetto?</h2>
+              <fieldset class="q" data-field="tetto">
+                <legend class="sr">Tipo di tetto</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="tetto" value="falde" /><b>A falde</b><small>Inclinato, con tegole o lamiera</small></label>
+                  <label class="tile"><input type="radio" name="tetto" value="piano" /><b>Piano</b><small>Terrazzo o copertura piana</small></label>
+                </div>
+              </fieldset>
+              <fieldset class="q" data-field="orientamento" data-if="tetto=falde">
+                <legend>Da che parte guarda la falda più soleggiata?</legend>
+                <div class="compass">
+                  <label class="dir"><input type="radio" name="orientamento" value="NO" aria-label="Nord-ovest" /><span>NO</span></label>
+                  <label class="dir"><input type="radio" name="orientamento" value="N" aria-label="Nord" /><span>N</span></label>
+                  <label class="dir"><input type="radio" name="orientamento" value="NE" aria-label="Nord-est" /><span>NE</span></label>
+                  <label class="dir"><input type="radio" name="orientamento" value="O" aria-label="Ovest" /><span>O</span></label>
+                  <svg class="plan" id="plan" viewBox="0 0 80 80" aria-hidden="true"><g><rect x="18" y="20" width="44" height="40" class="plan-roof"/><path d="M18 40h44" class="plan-ridge"/><rect x="24" y="44" width="32" height="12" class="plan-pv"/><path d="M40 62v11m-5-5 5 5 5-5" class="plan-arrow"/></g></svg>
+                  <label class="dir"><input type="radio" name="orientamento" value="E" aria-label="Est" /><span>E</span></label>
+                  <label class="dir"><input type="radio" name="orientamento" value="SO" aria-label="Sud-ovest" /><span>SO</span></label>
+                  <label class="dir"><input type="radio" name="orientamento" value="S" aria-label="Sud" /><span>S</span></label>
+                  <label class="dir"><input type="radio" name="orientamento" value="SE" aria-label="Sud-est" /><span>SE</span></label>
+                </div>
+                <label class="tile slim"><input type="radio" name="orientamento" value="nonso" /><b>Non lo so</b></label>
+                <p class="hint">A mezzogiorno il sole è a sud. Se non lo sai, restiamo prudenti e lo controlliamo insieme.</p>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="spazio" hidden>
+              <h2 tabindex="-1">Quanto spazio c'è?</h2>
+              <fieldset class="q" data-field="spazio" data-if="tipo=casa">
+                <legend>Superficie libera su quella parte di tetto</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="spazio" value="s" /><b>Meno di 25 m²</b><small>Come un garage</small></label>
+                  <label class="tile"><input type="radio" name="spazio" value="m" /><b>Tra 25 e 50 m²</b><small>Una falda di villetta a schiera</small></label>
+                  <label class="tile"><input type="radio" name="spazio" value="l" /><b>Tra 50 e 100 m²</b><small>Una falda di casa singola</small></label>
+                  <label class="tile"><input type="radio" name="spazio" value="xl" /><b>Oltre 100 m²</b><small>Casa grande o cascina</small></label>
+                </div>
+                <label class="tile slim"><input type="radio" name="spazio" value="nonso" /><b>Non lo so</b></label>
+              </fieldset>
+              <div class="q" data-field="mq" data-if="tipo=azienda">
+                <label class="legend" for="mq-range">Superficie libera sul tetto</label>
+                <div class="dial"><output id="mq-out">800 m²</output></div>
+                <input type="range" id="mq-range" min="0" max="100" value="45" data-log="mq" />
+                <div class="ends"><span>50 m²</span><span>10.000 m²</span></div>
+              </div>
+              <fieldset class="q" data-field="ombra">
+                <legend>Alberi, camini o palazzi fanno ombra?</legend>
+                <div class="tiles three">
+                  <label class="tile"><input type="radio" name="ombra" value="nessuna" /><b>No</b></label>
+                  <label class="tile"><input type="radio" name="ombra" value="poca" /><b>Qualche ora</b></label>
+                  <label class="tile"><input type="radio" name="ombra" value="molta" /><b>Quasi sempre</b></label>
+                </div>
+              </fieldset>
+              <label class="check"><input type="checkbox" name="eternit" value="1" /><span>Il tetto è in eternit (amianto)</span></label>
+            </section>
+
+            <section class="step" data-step="bolletta" hidden>
+              <h2 tabindex="-1">Quanto spendi di luce?</h2>
+              <div class="q" data-field="bolletta">
+                <div class="switch" role="radiogroup" aria-label="Come preferisci indicarlo">
+                  <label><input type="radio" name="unita" value="euro" checked /><span>Euro al mese</span></label>
+                  <label><input type="radio" name="unita" value="kwh" /><span>kWh all'anno</span></label>
+                </div>
+                <div class="dial">
+                  <input class="bignum" id="bolletta" inputmode="numeric" aria-label="Importo" />
+                  <span id="bolletta-unit">€ al mese</span>
+                </div>
+                <input type="range" id="bolletta-range" min="0" max="100" data-log="bolletta" aria-label="Importo, cursore" />
+                <div class="ends"><span id="bolletta-min"></span><span id="bolletta-max"></span></div>
+                <p class="hint" id="bolletta-note"></p>
+              </div>
+            </section>
+
+            <section class="step" data-step="abitudini" hidden>
+              <h2 tabindex="-1">Quando c'è qualcuno in casa?</h2>
+              <fieldset class="q" data-field="presenza">
+                <legend class="sr">Presenza in casa</legend>
+                <div class="tiles three stack">
+                  <label class="tile"><input type="radio" name="presenza" value="fuori" /><b>Sera e weekend</b><small>Di giorno siamo fuori</small></label>
+                  <label class="tile"><input type="radio" name="presenza" value="misto" /><b>Mezza giornata</b><small>Qualcuno rientra a pranzo</small></label>
+                  <label class="tile"><input type="radio" name="presenza" value="casa" /><b>Quasi sempre</b><small>Famiglia o lavoro da casa</small></label>
+                </div>
+              </fieldset>
+              <fieldset class="q" data-field="extra">
+                <legend>Pensi di aggiungere qualcosa nei prossimi anni?</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="checkbox" name="extra" value="auto" /><b>Auto elettrica</b></label>
+                  <label class="tile"><input type="checkbox" name="extra" value="pompa" /><b>Pompa di calore</b></label>
+                  <label class="tile"><input type="checkbox" name="extra" value="clima" /><b>Climatizzatori</b></label>
+                  <label class="tile"><input type="checkbox" name="extra" value="induzione" /><b>Piano a induzione</b></label>
+                </div>
+                <p class="hint">Solo quello che non hai ancora. Se non aggiungi niente, vai avanti.</p>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="turni" hidden>
+              <h2 tabindex="-1">Quando lavora l'azienda?</h2>
+              <fieldset class="q" data-field="turni">
+                <legend class="sr">Orario di lavoro</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="turni" value="giorno" /><b>Di giorno</b><small>Dal lunedì al venerdì</small></label>
+                  <label class="tile"><input type="radio" name="turni" value="sabato" /><b>Anche il sabato</b><small>Sempre di giorno</small></label>
+                  <label class="tile"><input type="radio" name="turni" value="turni" /><b>Su due turni</b><small>Dalla mattina presto alla sera</small></label>
+                  <label class="tile"><input type="radio" name="turni" value="continuo" /><b>24 ore su 24</b><small>Ciclo continuo, celle frigo</small></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="batteria" hidden>
+              <h2 tabindex="-1">E quando il sole non c'è?</h2>
+              <p class="lead">Una batteria tiene da parte l'energia che di giorno avanza e te la ridà la sera.</p>
+              <fieldset class="q" data-field="batteria">
+                <legend class="sr">Vuoi la batteria?</legend>
+                <div class="tiles one">
+                  <label class="tile"><input type="radio" name="batteria" value="consiglia" /><b>Consigliatemi voi</b><small>La mettiamo solo se con i tuoi consumi conviene</small></label>
+                  <label class="tile"><input type="radio" name="batteria" value="si" /><b>Sì, con la batteria</b></label>
+                  <label class="tile"><input type="radio" name="batteria" value="no" /><b>No, solo i pannelli</b></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="persona" hidden>
+              <h2 tabindex="-1">Ultime cose su di te</h2>
+              <fieldset class="q" data-field="proprieta">
+                <legend>L'edificio è tuo?</legend>
+                <div class="tiles three">
+                  <label class="tile"><input type="radio" name="proprieta" value="proprietario" /><b>Sì</b></label>
+                  <label class="tile"><input type="radio" name="proprieta" value="condominio" /><b>Tetto in comune</b></label>
+                  <label class="tile"><input type="radio" name="proprieta" value="affitto" /><b>In affitto</b></label>
+                </div>
+              </fieldset>
+              <fieldset class="q" data-field="primaCasa" data-if="tipo=casa&proprieta!=affitto">
+                <legend>È la tua abitazione principale?</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="primaCasa" value="si" /><b>Sì</b></label>
+                  <label class="tile"><input type="radio" name="primaCasa" value="no" /><b>No, seconda casa</b></label>
+                </div>
+                <p class="hint">Cambia la detrazione fiscale che ti spetta.</p>
+              </fieldset>
+              <fieldset class="q" data-field="quando">
+                <legend>Quando vorresti farlo?</legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="quando" value="subito" /><b>Appena possibile</b></label>
+                  <label class="tile"><input type="radio" name="quando" value="trimestre" /><b>Entro 3 mesi</b></label>
+                  <label class="tile"><input type="radio" name="quando" value="anno" /><b>Entro un anno</b></label>
+                  <label class="tile"><input type="radio" name="quando" value="info" /><b>Mi sto informando</b></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="contatto" hidden>
+              <h2 tabindex="-1">La stima è pronta. Per chi è?</h2>
+              <p class="lead" id="ready"></p>
+              <div class="q pairs">
+                <div data-field="nome"><label class="legend" for="nome">Nome e cognome</label><input class="field" id="nome" name="nome" autocomplete="name" maxlength="120" /></div>
+                <div data-field="azienda" data-if="tipo=azienda"><label class="legend" for="azienda">Azienda</label><input class="field" id="azienda" name="azienda" autocomplete="organization" maxlength="160" /></div>
+                <div data-field="telefono"><label class="legend" for="telefono">Telefono</label><input class="field" id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="333 1234567" /></div>
+                <div data-field="email"><label class="legend" for="email">Email <em>facoltativa</em></label><input class="field" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" /></div>
+              </div>
+              <fieldset class="q" data-field="richiamata">
+                <legend id="callback-text"></legend>
+                <div class="tiles two">
+                  <label class="tile"><input type="radio" name="richiamata" value="subito" /><b>Appena possibile</b></label>
+                  <label class="tile"><input type="radio" name="richiamata" value="mattina" /><b>Di mattina</b></label>
+                  <label class="tile"><input type="radio" name="richiamata" value="pomeriggio" /><b>Di pomeriggio</b></label>
+                  <label class="tile"><input type="radio" name="richiamata" value="sera" /><b>Dopo le 18</b></label>
+                </div>
+                <label class="tile slim"><input type="radio" name="richiamata" value="whatsapp" /><b>Prima scrivetemi su WhatsApp</b></label>
+              </fieldset>
+              <label class="check"><input type="checkbox" name="marketing" value="1" /><span id="marketing-text"></span></label>
+              <div class="trap" aria-hidden="true"><label>Sito web <input name="sito" tabindex="-1" autocomplete="off" /></label></div>
+              <p class="hint">Usiamo questi dati solo per la tua richiesta. <a href="./privacy/" target="_blank" rel="noopener">Informativa privacy</a></p>
+            </section>
+
+            <div class="nav">
+              <button type="button" class="back" id="back" hidden>Indietro</button>
+              <button type="submit" class="go" id="next">Avanti</button>
+            </div>
+          </form>
+
+          <article id="result" class="result" hidden></article>
+        </main>
+
+        <noscript><p class="noscript">Per calcolare la stima serve JavaScript attivo nel browser.</p></noscript>
+      </div>
+    </div>
+  </body>
+</html>

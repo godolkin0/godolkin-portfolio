@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opened without the final slash, relative links would point one folder up. -->
+    <script>if (/\/[^/.]+$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Richieste fotovoltaico</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="../icona.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./pannello.css" />
+    <script type="module" src="./pannello.js"></script>
+  </head>
+  <body>
+    <p class="ribbon" id="ribbon" hidden></p>
+
+    <form class="lock" id="lock" hidden>
+      <h1>Richieste</h1>
+      <p>Qui ci sono nomi e numeri di telefono: serve la chiave del pannello.</p>
+      <label class="legend" for="key">Chiave</label>
+      <input class="field" id="key" type="password" autocomplete="current-password" required />
+      <p class="error" id="lock-error" role="alert" hidden></p>
+      <button class="go" type="submit">Entra</button>
+    </form>
+
+    <div id="desk" hidden>
+      <header class="bar">
+        <p class="who" id="who"></p>
+        <button type="button" class="quiet" id="leave">Esci</button>
+      </header>
+      <dl class="kpis" id="kpis"></dl>
+      <p class="trouble" id="trouble" role="alert" hidden></p>
+      <div class="columns">
+        <section class="queue" aria-label="Richieste">
+          <div class="tabs" id="tabs"></div>
+          <ol id="list"></ol>
+        </section>
+        <section class="detail" id="detail" aria-label="Richiesta scelta" tabindex="-1"></section>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>
