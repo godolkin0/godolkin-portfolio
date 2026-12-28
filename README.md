@@ -129,7 +129,7 @@ and hands the installer someone who asked to be called. Vanilla JS, no build.
 | `/solare/demo/` | both side by side, for presenting. Sends nothing |
 
 **To brand it**, edit `public/solare/config.js` and nothing else: name, colours,
-price tables, base, tax rates, privacy details. The prices in it now are public
+price tables, base, inverter and battery makes, tax rates, privacy details. The prices in it now are public
 market ranges, marked as placeholders. This repository is public, so a real
 price list belongs in a private copy.
 

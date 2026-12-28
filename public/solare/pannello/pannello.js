@@ -291,6 +291,7 @@ function renderDetail() {
     ),
     el("p", { class: "say" }, brief.opening),
     el("h3", {}, "Cosa sai già"), el("ul", {}, brief.points.map((x) => el("li", {}, x))),
+    ...(brief.propose.length ? [el("h3", {}, "Cosa proporre"), el("ul", {}, brief.propose.map((x) => el("li", {}, x)))] : []),
     el("h3", {}, "Cosa chiedere"), el("ul", {}, brief.ask.map((x) => el("li", {}, x))),
     el("h3", {}, "Com'è andata"),
     el("div", { class: "states" }, Object.entries(STATUSES).map(([id, name]) =>

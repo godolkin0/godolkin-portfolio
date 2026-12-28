@@ -7,7 +7,7 @@
 import { CALLBACK_TEXT, CONFIG, MARKETING_TEXT } from "./config.js";
 import { AREAS, estimate, yearlyKwh } from "./engine.js";
 import { cashChart, monthsChart } from "./charts.js";
-import { dec, dec0, eur, label, normalizePhone, num, pct, range, years } from "./format.js";
+import { dec, dec0, either, eur, label, normalizePhone, num, pct, range, years } from "./format.js";
 import { drawScene } from "./scene.js";
 import { zoneForCap } from "./sole.js";
 
@@ -380,6 +380,9 @@ const html = (s) => {
   return t.content;
 };
 
+// "Marca A o Marca B", or "" when the installer names no make.
+const MAKES = either(CONFIG.systems.map((s) => s.name));
+
 function changes(a, r, o) {
   const list = ["Il sopralluogo: stato del tetto, passaggio dei cavi, quadro elettrico."];
   if (a.eternit) list.push("La rimozione dell'eternit, che qui non è compresa.");
@@ -389,7 +392,7 @@ function changes(a, r, o) {
   if (a.ombra !== "nessuna") list.push("L'ombra: nel prezzo ci sono già gli ottimizzatori, uno per pannello.");
   if (a.proprieta === "condominio") list.push("L'accordo con gli altri condomini sull'uso del tetto.");
   list.push("I ponteggi, se il tetto è alto o difficile da raggiungere.");
-  list.push("La marca di pannelli, inverter e batteria.");
+  list.push(MAKES ? `La marca dei pannelli, e il sistema che scegliamo insieme: ${MAKES}.` : "La marca di pannelli, inverter e batteria.");
   return list;
 }
 
@@ -417,7 +420,7 @@ function renderResult() {
     </div>
     <h2 tabindex="-1" id="hello"></h2>
     <p class="price"><span class="whole"><span>da</span> ${eur(o.price.low)}</span> <span class="whole"><span>a</span> ${eur(o.price.high)}</span></p>
-    <p class="hint">Chiavi in mano, ${r.business ? "IVA esclusa" : "IVA al 10% compresa"}: ${num(o.panels)} pannelli, ${dec(o.kwp)} kWp${o.battery ? ` e batteria da ${dec0(o.battery)} kWh` : ""}. Progetto, montaggio e pratiche inclusi.</p>
+    <p class="hint">Chiavi in mano, ${r.business ? "IVA esclusa" : "IVA al 10% compresa"}: ${num(o.panels)} pannelli, ${dec(o.kwp)} kWp${o.battery ? ` e batteria da circa ${dec0(o.battery)} kWh` : ""}. Progetto, montaggio e pratiche inclusi.</p>
     ${o.rate ? `<p class="after">Con la detrazione del ${pct(o.rate)} te ne tornano circa <b>${eur(Math.round(o.deduction / 100) * 100)}</b> in ${tax.years} anni. Il costo finale scende <b>tra ${eur(Math.round(o.net.low / 100) * 100)} e ${eur(Math.round(o.net.high / 100) * 100)}</b>.</p>` : ""}
     ${r.business ? `<p class="after">Gli incentivi per le imprese non sono nel calcolo: se ne avete diritto, il rientro è più rapido.${o.kwp > 200 ? " Oltre i 200 kWp serve un progetto dedicato: questa cifra è un ordine di grandezza." : ""}</p>` : ""}
     ${a.proprieta === "affitto" ? `<p class="after">Sei in affitto: serve l'accordo del proprietario. Non abbiamo contato la detrazione.</p>` : ""}
@@ -435,7 +438,7 @@ function renderResult() {
     </dl>
     <section class="callback" id="callback" ${sent === "ok" ? "" : "hidden"}>
       <h3>${promise} <span id="their-phone"></span></h3>
-      <p>Tieni a portata di mano l'ultima bolletta: con quella la stima diventa un preventivo.</p>
+      <p>Tieni a portata di mano l'ultima bolletta: con quella la stima diventa un preventivo.${CONFIG.systems.length > 1 ? ` Ti diciamo anche quale sistema va meglio per te, ${MAKES}, e perché.` : ""}</p>
       <div class="row">
         ${CONFIG.brand.phone ? `<a class="go" href="tel:${normalizePhone(CONFIG.brand.phone)}">Chiama tu: ${CONFIG.brand.phone}</a>` : ""}
         <button type="button" class="plain" id="print">Stampa o salva in PDF</button>

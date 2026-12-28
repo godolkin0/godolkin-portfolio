@@ -139,6 +139,7 @@ async function mail(lead) {
       "",
       ...brief.points,
       "",
+      ...(brief.propose.length ? ["Da proporre:", ...brief.propose.map((x) => `- ${x}`), ""] : []),
       "Da chiedere:",
       ...brief.ask.map((x) => `- ${x}`),
       "",
@@ -159,6 +160,8 @@ export function mailHtml(lead) {
 <p style="margin:0 0 16px">Richiamare: <b>${esc(label("richiamata", contact.richiamata).toLowerCase())}</b></p>
 <p><a href="tel:${esc(contact.telefono)}" style="display:inline-block;background:#10212b;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:8px">Chiama ${esc(showPhone(contact.telefono))}</a></p>
 <ul style="padding-left:18px">${brief.points.map(li).join("")}</ul>
+${brief.propose.length ? `<p style="margin:18px 0 0;font-weight:600">Da proporre</p>
+<ul style="padding-left:18px;margin-top:4px">${brief.propose.map(li).join("")}</ul>` : ""}
 <p style="margin:18px 0 0;font-weight:600">Da chiedere al telefono</p>
 <ul style="padding-left:18px;margin-top:4px">${brief.ask.map(li).join("")}</ul>
 <table style="border-collapse:collapse;font-size:15px">

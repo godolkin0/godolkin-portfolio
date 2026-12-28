@@ -22,6 +22,9 @@ export function years(payback, horizon = 20) {
   return a === b ? `circa ${a} anni` : `${a}-${b} anni`;
 }
 
+// ["A", "B", "C"] -> "A, B o C"
+export const either = (names) => names.join(", ").replace(/, ([^,]*)$/, " o $1");
+
 export const LABELS = {
   tipo: { casa: "Casa", azienda: "Azienda" },
   tetto: { falde: "A falde", piano: "Piano" },

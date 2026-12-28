@@ -4,7 +4,8 @@
 // Used by api/solar-lead.js and by the sales panel. The customer's page does
 // not load it, so nobody sees their own score.
 
-import { LABELS, dec, dec0, eur, label, normalizePhone, num, pct, range, years } from "../format.js";
+import { CONFIG } from "../config.js";
+import { LABELS, dec, dec0, either, eur, label, normalizePhone, num, pct, range, years } from "../format.js";
 import { zoneForCap } from "../sole.js";
 
 const pick = (field, value) => (Object.hasOwn(LABELS[field], value) ? value : null);
@@ -116,8 +117,18 @@ export function systemLine(o) {
   return `${num(o.panels)} pannelli, ${dec(o.kwp)} kWp${o.battery ? `, batteria da ${dec0(o.battery)} kWh` : ""}`;
 }
 
+// Which make to put forward, going by what the customer answered.
+export function propose(a, systems = CONFIG.systems) {
+  if (!systems.length) return [];
+  const given = (field) => [a[field] ?? []].flat();
+  const fits = systems.filter((s) => Object.entries(s.when ?? {}).some(([field, values]) => given(field).some((v) => values.includes(v))));
+  if (fits.length) return fits.map((s) => `${s.name}: ${s.why}.`);
+  const names = either(systems.map((s) => s.name));
+  return [systems.length > 1 ? `${names}: dalle risposte non c'è una preferenza, si decide al sopralluogo.` : `${names}.`];
+}
+
 // What to have in front of you when the phone starts ringing.
-export function callBrief(lead) {
+export function callBrief(lead, systems = CONFIG.systems) {
   const { answers: a, result: r } = lead;
   const o = r.options[r.suggested];
   const who = lead.contact?.nome ? ` ${lead.contact.nome}` : "";
@@ -138,6 +149,7 @@ export function callBrief(lead) {
   if (a.orientamento === "nonso" && a.tetto === "falde") ask.push("Da che parte guarda il tetto: non lo sapeva, la stima è prudente.");
   if (a.spazio === "nonso" || (a.tipo === "azienda" && !a.mq)) ask.push("Quanto spazio libero c'è sul tetto.");
   if (a.eternit) ask.push("Il tetto è in eternit: va bonificato, e la stima non lo comprende.");
+  if (!r.business) ask.push("Se il contatore è monofase o trifase: da lì dipendono inverter e batteria.");
   if (a.ombra !== "nessuna") ask.push("Cosa fa ombra: alberi, camini o edifici vicini.");
   if (a.proprieta === "condominio") ask.push("Se il tetto è comune e chi deve dare l'assenso.");
   if (a.proprieta === "affitto") ask.push("Se il proprietario è d'accordo, e un suo contatto.");
@@ -147,6 +159,7 @@ export function callBrief(lead) {
   return {
     opening: `Buongiorno${who}, la chiamo per la stima del fotovoltaico a ${r.zone.name} che ha chiesto sul nostro sito.`,
     points,
+    propose: propose(a, systems),
     ask,
   };
 }

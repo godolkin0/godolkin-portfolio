@@ -65,6 +65,12 @@ export const CONFIG = {
   // ------------------------------------------------------------- hardware ---
   panel: { watt: 450, m2Pitched: 2.4, m2Flat: 4 },
   batterySizes: [5, 10, 13.5, 27],
+  // Inverter and battery makes this installer fits. The customer is never asked
+  // to choose: the result page says the call will tell them which one suits
+  // them, and the caller sees which to propose. `when` lists the answers that
+  // speak for a make, `why` is what to say. Empty: no make is mentioned.
+  // e.g. { name: "Marca A", when: { ombra: ["poca", "molta"] }, why: "il tetto ha ombra" }
+  systems: [],
   limits: { homeKwp: 20, businessKwp: 500, minPanels: 6 },
   // Yearly production to aim for, against yearly consumption. Above 1 for homes
   // because the last panels are the cheapest and winters are short of sun.

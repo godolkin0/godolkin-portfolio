@@ -14,9 +14,9 @@ for (const key of [
 
 const { CONFIG, CALLBACK_TEXT } = await import("../public/solare/config.js");
 const { annualYield, estimate, ORIENTATIONS, simulate } = await import("../public/solare/engine.js");
-const { normalizePhone, showPhone } = await import("../public/solare/format.js");
+const { LABELS, normalizePhone, showPhone } = await import("../public/solare/format.js");
 const { zoneForCap } = await import("../public/solare/sole.js");
-const { alertLines, cleanAnswers, cleanContact, scoreLead, slim } = await import("../public/solare/pannello/lead.js");
+const { alertLines, cleanAnswers, cleanContact, propose, scoreLead, slim } = await import("../public/solare/pannello/lead.js");
 const { demoRows } = await import("../public/solare/pannello/demo.js");
 const { dueNow, kpis, sortQueue, STATUSES } = await import("../public/solare/pannello/queue.js");
 const { default: post, mailHtml } = await import("../api/solar-lead.js");
@@ -118,6 +118,18 @@ check("ready owner outranks curious tenant", [score({ ...home, quando: "subito",
   check("the phone alert carries neither name nor number", /Zelda|333/.test(alert), false);
   check("the email escapes what was typed", mailHtml(lead).includes("<img>"), false);
   check("charts are not stored", "cash" in slim(lead.result).options.senza || "months" in slim(lead.result).options.senza, false);
+}
+
+{
+  // Made-up makes: which ones an installer fits is their business, not this repository's.
+  const makes = [
+    { name: "Marca A", when: { ombra: ["poca", "molta"] }, why: "il tetto ha ombra" },
+    { name: "Marca B", when: { extra: ["auto"] }, why: "pensa all'auto elettrica" },
+  ];
+  const of = (a) => propose(cleanAnswers({ ...home, ombra: "nessuna", extra: [], ...a }), makes).map((x) => x.split(":")[0]);
+  check("the caller is told which make fits the answers", [of({ ombra: "poca" }), of({ extra: ["clima", "auto"] }), of({ ombra: "molta", extra: ["auto"] })], [["Marca A"], ["Marca B"], ["Marca A", "Marca B"]]);
+  check("both are named when neither stands out, none when none is set", [of({}), propose(cleanAnswers(home), [])], [["Marca A o Marca B"], []]);
+  check("every make in config.js answers to a real question", CONFIG.systems.every((s) => s.name && s.why && Object.entries(s.when).every(([f, vs]) => vs.every((v) => Object.hasOwn(LABELS[f] ?? {}, v)))));
 }
 
 console.log("\n— Who to call first —");
