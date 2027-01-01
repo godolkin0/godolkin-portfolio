@@ -95,11 +95,11 @@ export const CONFIG = {
   },
 
   // ------------------------------------------------------------------ tax ---
-  // Home renovation deduction, 2027 rates. Approved by the Chamber on
-  // 22 December 2026; the Senate vote is scheduled for 29 December 2026. If it
-  // does not pass as is, the law already in force gives 0.36 and 0.30.
+  // Home renovation deduction for money spent in 2027: 50% on the main home, 36%
+  // on any other. Final Senate vote 29 December 2026, in force since 1 January
+  // 2027. The rates are set one year at a time, so check them again every winter.
   tax: {
-    status: "Legge di Bilancio 2027, in attesa del voto finale",
+    status: "Legge di Bilancio 2027, per le spese del 2027",
     mainHome: 0.5,
     otherHome: 0.36,
     cap: 96000,
